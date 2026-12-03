@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Тест: Нахождение i, перевод величин и решение задач</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background: #f0f4f8;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 16px;
+    }
+    .main-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 900px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      padding: 32px;
+      position: relative;
+    }
+
+    .header-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .step-badge {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 5px 12px;
+      border-radius: 6px;
+    }
+    .score-badge-header {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .page-view {
+      display: none;
+    }
+    .page-view.active {
+      display: block;
+    }
+
+    /* СТАРТОВАЯ СТРАНИЦА */
+    .intro-screen {
+      padding: 8px 0;
+    }
+    .intro-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .rules-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+    }
+    .rules-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+    .rules-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15.5px;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .intro-actions {
+      text-align: center;
+    }
+    .btn-start {
+      background: #1e293b;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 34px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-start:hover {
+      background: #0f172a;
+    }
+
+    .page-heading {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .letter-badge-large {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .page-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .page-subtitle {
+      font-size: 13.5px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .content-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      line-height: 1.6;
+      font-size: 15px;
+      color: #1e293b;
+    }
+    .formula-tag {
+      display: inline-block;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: #0f172a;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    /* СТРОГАЯ СХЕМА ДЛЯ N <= 2^i */
+    .visual-demo-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .demo-tab-label {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-right: 4px;
+    }
+    .demo-tab-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .demo-tab-btn:hover {
+      border-color: #2563eb;
+    }
+    .demo-tab-btn.active {
+      background: #1e293b;
+      border-color: #1e293b;
+      color: #ffffff;
+    }
+
+    .compare-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 620px) {
+      .compare-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cmp-card {
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+    .cmp-card.enough {
+      background: #ffffff;
+      border: 1.5px solid #2563eb;
+    }
+    .cmp-status {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #64748b;
+    }
+    .cmp-card.enough .cmp-status {
+      color: #2563eb;
+    }
+    .cmp-math {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .cmp-desc {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* МИНИ-ВОПРОС НА ШАГЕ 1 */
+    .mini-task-box {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+    .task-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .mini-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .mini-opt-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      color: #1e293b;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mini-opt-btn:hover:not(:disabled) {
+      background: #eff6ff;
+      border-color: #2563eb;
+    }
+    .mini-opt-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      color: #15803d !important;
+      font-weight: 600;
+      cursor: default;
+    }
+    .mini-opt-btn.wrong {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      color: #b91c1c !important;
+    }
+
+    /* АККУРАТНАЯ ЕДИНАЯ ТАБЛИЦА ДЛЯ ЗАДАНИЙ НА НАХОЖДЕНИЕ i */
+    .find-i-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 640px) {
+      .find-i-card {
+        grid-template-columns: 1fr;
+      }
+    }
+    .find-i-row {
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .find-i-row:nth-child(even) {
+      border-right: none;
+    }
+    .find-i-row:nth-last-child(-n+2) {
+      border-bottom: none;
+    }
+    @media (max-width: 640px) {
+      .find-i-row {
+        border-right: none;
+      }
+      .find-i-row:nth-last-child(-n+2) {
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .find-i-row:last-child {
+        border-bottom: none;
+      }
+    }
+    .find-i-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .find-i-num {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .find-i-nval {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .find-i-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+    .find-i-input {
+      width: 64px;
+      padding: 5px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+      background: #f8fafc;
+      outline: none;
+      transition: all 0.15s;
+    }
+    .find-i-input:focus {
+      background: #ffffff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px #eff6ff;
+    }
+    .find-i-input.ok-inp {
+      background: #f0fdf4;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+    .find-i-input.err-inp {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    /* ТРЕНАЖЁР-ДОСКА */
+    .task-statement {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+      font-weight: 500;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+
+    .action-instruction-card {
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      border-left: 5px solid #2563eb;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.3s ease;
+    }
+    .action-header-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .action-step-tag {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .action-title-text {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .action-sub-text {
+      font-size: 13.5px;
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    @keyframes pulseCardGlow {
+      0% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45);
+        border-color: #2563eb;
+        background-color: #eff6ff;
+      }
+      50% {
+        box-shadow: 0 0 0 9px rgba(37, 99, 235, 0.15);
+        border-color: #1d4ed8;
+        background-color: #dbeafe;
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        border-color: #bfdbfe;
+        background-color: #eff6ff;
+      }
+    }
+    .card-step-pulse {
+      animation: pulseCardGlow 1.2s ease-in-out 3 !important;
+    }
+
+    .chips-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 50px;
+      background: #f1f5f9;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      border: 1px solid #e2e8f0;
+      align-items: center;
+    }
+    .data-chip {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-drag: element;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .data-chip:hover {
+      border-color: #2563eb;
+    }
+    .data-chip:active {
+      cursor: grabbing;
+    }
+    .data-chip.selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .floating-drag-chip {
+      position: fixed;
+      z-index: 9999;
+      pointer-events: none;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    .board-container {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      min-height: 310px;
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    @media (max-width: 720px) {
+      .board-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .board-left {
+      border-right: 1.5px solid #cbd5e1;
+      padding: 14px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (max-width: 720px) {
+      .board-left {
+        border-right: none;
+        border-bottom: 1.5px solid #cbd5e1;
+      }
+    }
+    .board-right {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .board-header {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .dano-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .dano-divider {
+      height: 1.5px;
+      background: #0f172a;
+      margin: 12px 0 10px 0;
+    }
+    .find-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 48px;
+    }
+
+    .board-slot {
+      background: #ffffff;
+      border: 1.5px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .board-slot.drag-hover {
+      border-color: #2563eb;
+      border-style: solid;
+      background: #eff6ff;
+    }
+    .board-slot.filled {
+      border-style: solid;
+      border-color: #cbd5e1;
+    }
+    .board-slot.error-border {
+      border-color: #ef4444 !important;
+      background: #fef2f2 !important;
+    }
+    .board-slot.success-border {
+      border-color: #22c55e !important;
+      background: #f0fdf4 !important;
+    }
+    .badge-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .slot-val-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #0f172a;
+      flex: 1;
+    }
+
+    .convert-check-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #1e3a8a;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 4px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .convert-check-label input {
+      accent-color: #2563eb;
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+    .convert-badge-done {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      flex-shrink: 0;
+    }
+
+    .btn-remove-slot {
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .btn-remove-slot:hover {
+      background: #fee2e2;
+    }
+
+    .solution-section {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      background: #f8fafc;
+    }
+    .section-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      color: #0f172a;
+    }
+    .calc-row:last-child {
+      margin-bottom: 0;
+    }
+    .calc-input {
+      width: 96px;
+      padding: 6px 8px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      background: #ffffff;
+    }
+    .calc-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px #eff6ff;
+    }
+    .calc-input.ok-inp {
+      background: #dcfce7;
+      border-color: #22c55e;
+      color: #15803d;
+    }
+    .calc-input.err-inp {
+      background: #fee2e2;
+      border-color: #ef4444;
+      color: #b91c1c;
+    }
+
+    .feedback-note {
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      display: none;
+      margin-top: 12px;
+    }
+    .feedback-note.correct {
+      background: #f0fdf4;
+      border-left: 5px solid #22c55e;
+      color: #166534;
+    }
+    .feedback-note.wrong {
+      background: #fef2f2;
+      border-left: 5px solid #ef4444;
+      color: #991b1b;
+    }
+
+    @keyframes pulseCheckGlow {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+      }
+    }
+    .btn-pulse {
+      animation: pulseCheckGlow 1.5s infinite ease-in-out !important;
+      background: #1d4ed8 !important;
+    }
+
+    .btn-nav {
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-prev {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-prev:hover:not(:disabled) {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .btn-next-action {
+      border: none;
+    }
+    .btn-next-action.btn-forward {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-next-action.btn-forward:hover {
+      background: #1d4ed8;
+    }
+    .btn-next-action.btn-skip {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-next-action.btn-skip:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      animation: none !important;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .result-screen {
+      text-align: center;
+      padding: 10px 0;
+    }
+    .result-screen h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .result-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 14px 0;
+    }
+    .result-msg {
+      font-size: 15px;
+      color: #475569;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .results-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0 32px 0;
+    }
+    .badge-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .badge-item:hover {
+      transform: scale(1.08);
+    }
+    .badge-item.correct {
+      background: #dcfce7;
+      color: #15803d;
+      border: 2px solid #22c55e;
+    }
+    .badge-item.partial {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 2px solid #eab308;
+    }
+    .badge-item.wrong {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #ef4444;
+    }
+    .badge-item.unanswered {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 2px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-drag-chip" id="floating-drag-chip"></div>
+
+  <div class="main-card">
+    <div class="header-status" id="header-status" style="display: none;">
+      <span class="step-badge" id="step-badge-text">№1</span>
+      <span class="score-badge-header" id="score-badge-text">Баллы: 0 / 6</span>
+    </div>
+
+    <!-- СТАРТОВАЯ СТРАНИЦА -->
+    <div class="page-view active" id="page-intro">
+      <div class="intro-screen">
+        <h1 class="intro-title">Тест: Нахождение i, перевод величин и решение задач</h1>
+
+        <div class="rules-box">
+          <div class="rules-title">Правила прохождения:</div>
+          <ol class="rules-list">
+            <li><strong>Баллы:</strong> 1 балл начисляется за полное выполнение задания без ошибок; 0,5 балла - если задание выполнено до конца с исправлением ошибок.</li>
+            <li><strong>Проверка:</strong> в итогах зелёным отмечаются задания, решённые без ошибок, жёлтым - завершённые с исправлением ошибок, красным - с неисправленными ошибками или незавершённые.</li>
+            <li><strong>Содержание:</strong> в заданиях №1–3 определяется минимальная глубина кодирования <strong>i</strong> по формуле <strong>N ≤ 2<sup>i</sup></strong>, а в заданиях №4–6 решаются задачи с оформлением «Дано», выбором величин для перевода и вычислением ответа.</li>
+          </ol>
+        </div>
+
+        <div class="intro-actions">
+          <button class="btn-start" onclick="startTest()">Начать тест</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- №1: ТЕОРИЯ ПО N <= 2^i -->
+    <div class="page-view" id="page-0">
+      <div class="page-heading">
+        <div class="letter-badge-large">2<sup>i</sup></div>
+        <div>
+          <h2 class="page-title">Как находить i, если N не является степенью двойки</h2>
+          <div class="page-subtitle">Выбор минимального целого i из условия N ≤ 2<sup>i</sup></div>
+        </div>
+      </div>
+
+      <div class="content-box">
+        Глубина кодирования <strong>i бит</strong> позволяет закодировать не более <strong>2<sup>i</sup></strong> различных значений. Если 2<sup>i</sup> меньше, чем количество цветов <strong>N</strong>, для части цветов не хватит двоичных кодов. Поэтому выбирают наименьшее целое <strong>i</strong>, при котором выполняется неравенство:
+        <div>
+          <span class="formula-tag">N ≤ 2<sup>i</sup></span>
+        </div>
+      </div>
+
+      <div class="visual-demo-box">
+        <div class="demo-tabs">
+          <span class="demo-tab-label">Примеры разбора:</span>
+          <button class="demo-tab-btn active" onclick="selectDemo(1256, 10, 1024, 11, 2048, this)">N = 1256</button>
+          <button class="demo-tab-btn" onclick="selectDemo(600, 9, 512, 10, 1024, this)">N = 600</button>
+          <button class="demo-tab-btn" onclick="selectDemo(3000, 11, 2048, 12, 4096, this)">N = 3000</button>
+          <button class="demo-tab-btn" onclick="selectDemo(50, 5, 32, 6, 64, this)">N = 50</button>
+        </div>
+
+        <div class="compare-cards" id="demo-compare-cards"></div>
+      </div>
+
+      <div class="mini-task-box" id="mini-task-1-box"></div>
+    </div>
+
+    <!-- №2: ДАНО N, НАЙТИ i (6 ПРИМЕРОВ) -->
+    <div class="page-view" id="page-1">
+      <div class="task-statement">
+        <strong>Задание №2:</strong> Для каждого значения <strong>N</strong> (количества цветов в палитре) определите минимальную глубину цвета <strong>i</strong> в битах по формуле <strong>N ≤ 2<sup>i</sup></strong>:
+      </div>
+
+      <div class="find-i-card" id="find-i-grid-2"></div>
+
+      <div>
+        <button class="btn-nav btn-forward" id="btn-check-findi-2" onclick="checkFindIGroup(2)" style="background:#2563eb; color:#ffffff;">Проверить</button>
+      </div>
+      <div class="feedback-note" id="fb-findi-2"></div>
+    </div>
+
+    <!-- №3: ДАНО N, НАЙТИ i (ЕЩЁ 6 ПРИМЕРОВ) -->
+    <div class="page-view" id="page-2">
+      <div class="task-statement">
+        <strong>Задание №3:</strong> Определите минимальную глубину кодирования <strong>i</strong> в битах для следующих значений <strong>N</strong> (формула <strong>N ≤ 2<sup>i</sup></strong>):
+      </div>
+
+      <div class="find-i-card" id="find-i-grid-3"></div>
+
+      <div>
+        <button class="btn-nav btn-forward" id="btn-check-findi-3" onclick="checkFindIGroup(3)" style="background:#2563eb; color:#ffffff;">Проверить</button>
+      </div>
+      <div class="feedback-note" id="fb-findi-3"></div>
+    </div>
+
+    <!-- КОНТЕЙНЕР ЗАДАЧ №4–№6 (3 ПОЛНОЦЕННЫЕ ЗАДАЧИ НА ДОСКЕ) -->
+    <div id="board-tasks-container"></div>
+
+    <!-- ИТОГОВЫЙ ЭКРАН -->
+    <div class="page-view" id="page-6">
+      <div class="result-screen">
+        <h2>Тестирование завершено</h2>
+        <div class="result-score" id="final-score">0 / 6</div>
+        <p class="result-msg" id="final-message"></p>
+        
+        <div style="font-weight: 600; color: #334155; margin-bottom: 12px; font-size: 15px;">Результаты по заданиям:</div>
+        <div class="results-badges" id="results-badges"></div>
+
+        <button class="btn-primary" onclick="restartQuiz()">Пройти повторно</button>
+      </div>
+    </div>
+
+    <!-- Нижняя навигация -->
+    <div class="nav-footer" id="nav-footer" style="display: none;">
+      <button class="btn-nav btn-prev" id="global-prev" onclick="changeStep(-1)">← Назад</button>
+      <button class="btn-nav btn-next-action" id="global-next" onclick="handleNextOrSkip()">Пропустить →</button>
+    </div>
+  </div>
+
+  <script>
+    let currentStep = -1;
+    const totalSteps = 7;
+    const totalTasks = 6;
+    let taskStates = {};
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function pluralColors(n) {
+      const mod100 = n % 100;
+      const mod10 = n % 10;
+      if (mod100 >= 11 && mod100 <= 19) return `${n} цветов`;
+      if (mod10 === 1) return `${n} цвет`;
+      if (mod10 >= 2 && mod10 <= 4) return `${n} цвета`;
+      return `${n} цветов`;
+    }
+
+    function resetTaskStates() {
+      taskStates = {};
+      for (let i = 1; i <= totalTasks; i++) {
+        taskStates[i] = {
+          attempts: 0,
+          errors: 0,
+          completed: false,
+          skipped: false,
+          correctStages: 0
+        };
+      }
+    }
+
+    /* ДЕМОНСТРАЦИЯ НА ШАГЕ 1 */
+    function selectDemo(nVal, lowI, lowPow, highI, highPow, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll('.demo-tab-btn').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+
+      document.getElementById('demo-compare-cards').innerHTML = `
+        <div class="cmp-card">
+          <div class="cmp-status">i = ${lowI} бит — не хватает</div>
+          <div class="cmp-math">2<sup>${lowI}</sup> = ${lowPow} < ${nVal}</div>
+          <div class="cmp-desc">Доступно ${lowPow} кодов — меньше, чем ${nVal} цветов.</div>
+        </div>
+        <div class="cmp-card enough">
+          <div class="cmp-status">i = ${highI} бит — хватает</div>
+          <div class="cmp-math">2<sup>${highI}</sup> = ${highPow} ≥ ${nVal}</div>
+          <div class="cmp-desc">Доступно ${highPow} кодов — все ${nVal} цветов поместятся.</div>
+        </div>
+      `;
+    }
+
+    /* ЗАДАНИЕ №1 */
+    const miniTaskPool = [
+      {
+        n: 700,
+        options: [
+          { text: "i = 9 бит (2⁹ = 512)", ok: false, comment: "При i = 9 бит доступно только 2⁹ = 512 цветов — для 700 цветов этого недостаточно." },
+          { text: "i = 10 бит (2¹⁰ = 1024)", ok: true, comment: "Верно: 2⁹ = 512 < 700 (не хватает), а 2¹⁰ = 1024 ≥ 700 (хватает)." },
+          { text: "i = 11 бит (2¹¹ = 2048)", ok: false, comment: "Берём наименьшую подходящую степень двойки — это 10, а не 11." }
+        ]
+      },
+      {
+        n: 400,
+        options: [
+          { text: "i = 8 бит (2⁸ = 256)", ok: false, comment: "При i = 8 бит доступно только 256 цветов — для 400 цветов этого не хватит." },
+          { text: "i = 9 бит (2⁹ = 512)", ok: true, comment: "Верно: 2⁸ = 256 < 400 (не хватает), а 2⁹ = 512 ≥ 400 (хватает)." },
+          { text: "i = 10 бит (2¹⁰ = 1024)", ok: false, comment: "Берём наименьшую подходящую степень двойки — это 9, а не 10." }
+        ]
+      },
+      {
+        n: 1500,
+        options: [
+          { text: "i = 10 бит (2¹⁰ = 1024)", ok: false, comment: "При i = 10 бит доступно только 1024 цвета — для 1500 цветов этого недостаточно." },
+          { text: "i = 11 бит (2¹¹ = 2048)", ok: true, comment: "Верно: 2¹⁰ = 1024 < 1500 (не хватает), а 2¹¹ = 2048 ≥ 1500 (хватает)." },
+          { text: "i = 12 бит (2¹² = 4096)", ok: false, comment: "Берём наименьшую подходящую степень двойки — это 11, а не 12." }
+        ]
+      },
+      {
+        n: 90,
+        options: [
+          { text: "i = 6 бит (2⁶ = 64)", ok: false, comment: "При i = 6 бит доступно только 64 цвета — для 90 цветов этого недостаточно." },
+          { text: "i = 7 бит (2⁷ = 128)", ok: true, comment: "Верно: 2⁶ = 64 < 90 (не хватает), а 2⁷ = 128 ≥ 90 (хватает)." },
+          { text: "i = 8 бит (2⁸ = 256)", ok: false, comment: "Берём наименьшую подходящую степень двойки — это 7, а не 8." }
+        ]
+      }
+    ];
+
+    let currentMiniOptions = [];
+
+    function buildMiniTask1() {
+      const chosen = pickRandom(miniTaskPool);
+      currentMiniOptions = shuffleArray(chosen.options);
+
+      const btnsHtml = currentMiniOptions.map((opt, idx) => `
+        <button class="mini-opt-btn" onclick="checkMiniByIdx(1, this, ${idx})">${opt.text}</button>
+      `).join('');
+
+      document.getElementById('mini-task-1-box').innerHTML = `
+        <div class="task-label">Задание №1:</div>
+        <p style="font-size: 14.5px; color: #334155;">
+          В палитре изображения используется <strong>${pluralColors(chosen.n)}</strong>. Чему равно минимальное целое значение <strong>i</strong>?
+        </p>
+        <div class="mini-options">${btnsHtml}</div>
+        <div class="feedback-note" id="fb-theory1"></div>
+      `;
+    }
+
+    function checkMiniByIdx(taskNum, btn, optIdx) {
+      const opt = currentMiniOptions[optIdx];
+      const parent = btn.parentElement;
+      const fb = document.getElementById('fb-theory1');
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      if (opt.ok) {
+        parent.querySelectorAll('.mini-opt-btn').forEach(b => {
+          b.classList.remove('wrong');
+          b.disabled = true;
+        });
+        btn.classList.add('correct');
+        fb.className = 'feedback-note correct';
+        fb.innerHTML = `<strong>Верно.</strong> ${opt.comment}`;
+        taskStates[taskNum].completed = true;
+      } else {
+        taskStates[taskNum].errors++;
+        btn.classList.add('wrong');
+        fb.className = 'feedback-note wrong';
+        fb.innerHTML = `<strong>Неверно.</strong> ${opt.comment}`;
+      }
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    /* ЗАДАНИЯ №2 И №3 */
+    const degreeRanges = [
+      { i: 5, min: 17, max: 31, exact: 32 },
+      { i: 6, min: 33, max: 63, exact: 64 },
+      { i: 7, min: 65, max: 127, exact: 128 },
+      { i: 8, min: 129, max: 255, exact: 256 },
+      { i: 9, min: 257, max: 511, exact: 512 },
+      { i: 10, min: 513, max: 1023, exact: 1024 },
+      { i: 11, min: 1025, max: 2047, exact: 2048 },
+      { i: 12, min: 2049, max: 4095, exact: 4096 }
+    ];
+
+    let generatedFindIGroups = { 2: [], 3: [] };
+
+    function randomInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function generateFindIGroup() {
+      const pickedDegrees = shuffleArray(degreeRanges).slice(0, 6);
+      const items = pickedDegrees.map((deg, idx) => {
+        const useExact = idx >= 4;
+        const nVal = useExact ? deg.exact : randomInt(deg.min, deg.max);
+        return {
+          n: `N = ${pluralColors(nVal)}`,
+          expected: String(deg.i)
+        };
+      });
+      return shuffleArray(items);
+    }
+
+    function buildFindIGroups() {
+      [2, 3].forEach(taskNum => {
+        const list = generateFindIGroup();
+        generatedFindIGroups[taskNum] = list;
+
+        const grid = document.getElementById(`find-i-grid-${taskNum}`);
+        const fb = document.getElementById(`fb-findi-${taskNum}`);
+        const btn = document.getElementById(`btn-check-findi-${taskNum}`);
+
+        fb.style.display = 'none';
+        btn.disabled = false;
+        btn.classList.remove('btn-pulse');
+
+        grid.innerHTML = list.map((item, idx) => `
+          <div class="find-i-row">
+            <div class="find-i-left">
+              <span class="find-i-num">${idx + 1}.</span>
+              <span class="find-i-nval">${item.n}</span>
+            </div>
+            <div class="find-i-right">
+              <span>i =</span>
+              <input type="text" class="find-i-input" id="fi-inp-${taskNum}-${idx}" placeholder="?" autocomplete="off"
+                oninput="updateFindIReadiness(${taskNum})">
+              <span>бит</span>
+            </div>
+          </div>
+        `).join('');
+      });
+    }
+
+    function updateFindIReadiness(taskNum) {
+      const btn = document.getElementById(`btn-check-findi-${taskNum}`);
+      if (!btn || taskStates[taskNum].completed) return;
+      const list = generatedFindIGroups[taskNum];
+      const allFilled = list.every((_, idx) => {
+        const inp = document.getElementById(`fi-inp-${taskNum}-${idx}`);
+        return inp && inp.value.trim() !== '';
+      });
+      if (allFilled) btn.classList.add('btn-pulse');
+      else btn.classList.remove('btn-pulse');
+    }
+
+    function checkFindIGroup(taskNum) {
+      const list = generatedFindIGroups[taskNum];
+      const fb = document.getElementById(`fb-findi-${taskNum}`);
+      const btn = document.getElementById(`btn-check-findi-${taskNum}`);
+      btn.classList.remove('btn-pulse');
+      fb.style.display = 'block';
+      taskStates[taskNum].attempts++;
+
+      let allOk = true;
+      list.forEach((item, idx) => {
+        const inp = document.getElementById(`fi-inp-${taskNum}-${idx}`);
+        inp.classList.remove('ok-inp', 'err-inp');
+
+        if (inp.value.trim() === item.expected) {
+          inp.classList.add('ok-inp');
+        } else {
+          allOk = false;
+          inp.classList.add('err-inp');
+        }
+      });
+
+      if (allOk) {
+        list.forEach((_, idx) => {
+          document.getElementById(`fi-inp-${taskNum}-${idx}`).disabled = true;
+        });
+        btn.disabled = true;
+        taskStates[taskNum].completed = true;
+        fb.className = 'feedback-note correct';
+        fb.innerHTML = '<strong>Верно!</strong> Все значения глубины кодирования определены правильно.';
+      } else {
+        taskStates[taskNum].errors++;
+        fb.className = 'feedback-note wrong';
+        fb.innerHTML = '<strong>Есть ошибки.</strong> Проверьте красные поля по степеням двойки: 2<sup>5</sup>=32, 2<sup>6</sup>=64, 2<sup>7</sup>=128, 2<sup>8</sup>=256, 2<sup>9</sup>=512, 2<sup>10</sup>=1024, 2<sup>11</sup>=2048, 2<sup>12</sup>=4096.';
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    /* 3 ПОЛНОЦЕННЫЕ ЗАДАЧИ НА ДОСКЕ */
+    const boardVariantPools = {
+      4: [
+        {
+          statement: "Производится двухканальная (<strong>стерео</strong>) запись звука с частотой дискретизации <strong>16 кГц</strong> и разрешением <strong>24 бита</strong>. Длительность записи составила <strong>2 минуты</strong>. Определите информационный объём полученного аудиофайла в <strong>Кбайтах</strong>.",
+          allLetters: ["a", "ν", "c", "t", "I", "N"],
+          correctDano: ["a", "ν", "c", "t"],
+          correctFind: ["I"],
+          maxDanoCount: 4,
+          maxFindCount: 1,
+          values: [
+            { letter: "a", text: "2 (стерео)" },
+            { letter: "ν", text: "16 кГц" },
+            { letter: "c", text: "24 бита" },
+            { letter: "t", text: "2 минуты" },
+            { letter: "I", text: "объём файла (?)" }
+          ],
+          needConvert: ["ν", "t"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод величин:  ν = </span>
+              <input type="text" class="calc-input" data-ans="16000" placeholder="?">
+              <span>Гц,  t = </span>
+              <input type="text" class="calc-input" data-ans="120" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+            <div class="calc-row">
+              <span>2) По формуле <strong>I = a · ν · c · t</strong>:  I = </span>
+              <input type="text" class="calc-input" data-ans="92160000" placeholder="?" style="width:125px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Перевод в Кбайты:  I = </span>
+              <input type="text" class="calc-input" data-ans="11250" placeholder="?" style="width:100px;">
+              <span>Кбайт</span>
+            </div>
+          `
+        },
+        {
+          statement: "Производится четырёхканальная (<strong>квадро</strong>) запись звука с частотой дискретизации <strong>32 кГц</strong> и разрешением <strong>16 бит</strong>. Длительность записи составила <strong>1,5 минуты</strong>. Определите информационный объём полученного аудиофайла в <strong>Кбайтах</strong>.",
+          allLetters: ["a", "ν", "c", "t", "I", "N"],
+          correctDano: ["a", "ν", "c", "t"],
+          correctFind: ["I"],
+          maxDanoCount: 4,
+          maxFindCount: 1,
+          values: [
+            { letter: "a", text: "4 (квадро)" },
+            { letter: "ν", text: "32 кГц" },
+            { letter: "c", text: "16 бит" },
+            { letter: "t", text: "1,5 минуты" },
+            { letter: "I", text: "объём файла (?)" }
+          ],
+          needConvert: ["ν", "t"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод величин:  ν = </span>
+              <input type="text" class="calc-input" data-ans="32000" placeholder="?">
+              <span>Гц,  t = </span>
+              <input type="text" class="calc-input" data-ans="90" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+            <div class="calc-row">
+              <span>2) По формуле <strong>I = a · ν · c · t</strong>:  I = </span>
+              <input type="text" class="calc-input" data-ans="184320000" placeholder="?" style="width:130px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Перевод в Кбайты:  I = </span>
+              <input type="text" class="calc-input" data-ans="22500" placeholder="?" style="width:100px;">
+              <span>Кбайт</span>
+            </div>
+          `
+        },
+        {
+          statement: "Производится одноканальная (<strong>моно</strong>) запись звука с частотой дискретизации <strong>48 кГц</strong> и разрешением <strong>16 бит</strong>. Длительность записи составила <strong>4 минуты</strong>. Определите информационный объём полученного аудиофайла в <strong>Кбайтах</strong>.",
+          allLetters: ["a", "ν", "c", "t", "I", "N"],
+          correctDano: ["a", "ν", "c", "t"],
+          correctFind: ["I"],
+          maxDanoCount: 4,
+          maxFindCount: 1,
+          values: [
+            { letter: "a", text: "1 (моно)" },
+            { letter: "ν", text: "48 кГц" },
+            { letter: "c", text: "16 бит" },
+            { letter: "t", text: "4 минуты" },
+            { letter: "I", text: "объём файла (?)" }
+          ],
+          needConvert: ["ν", "t"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод величин:  ν = </span>
+              <input type="text" class="calc-input" data-ans="48000" placeholder="?">
+              <span>Гц,  t = </span>
+              <input type="text" class="calc-input" data-ans="240" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+            <div class="calc-row">
+              <span>2) По формуле <strong>I = a · ν · c · t</strong>:  I = </span>
+              <input type="text" class="calc-input" data-ans="184320000" placeholder="?" style="width:130px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Перевод в Кбайты:  I = </span>
+              <input type="text" class="calc-input" data-ans="22500" placeholder="?" style="width:100px;">
+              <span>Кбайт</span>
+            </div>
+          `
+        }
+      ],
+      5: [
+        {
+          statement: "Растровое изображение с палитрой из <strong>600 цветов</strong> имеет ширину <strong>512 пикселей</strong> и занимает <strong>320 Кбайт</strong> памяти. Определите высоту изображения в <strong>пикселях</strong>.",
+          allLetters: ["N", "X", "I", "Y", "i", "t"],
+          correctDano: ["N", "X", "I"],
+          correctFind: ["Y"],
+          maxDanoCount: 3,
+          maxFindCount: 1,
+          values: [
+            { letter: "N", text: "600 цветов" },
+            { letter: "X", text: "512 пикселей" },
+            { letter: "I", text: "320 Кбайт" },
+            { letter: "Y", text: "высота (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Из <strong>N ≤ 2<sup>i</sup></strong> находим глубину цвета:  i = </span>
+              <input type="text" class="calc-input" data-ans="10" placeholder="?" style="width:75px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="2621440" placeholder="?" style="width:115px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Из формулы <strong>I = X · Y · i</strong> выражаем высоту:  Y = </span>
+              <input type="text" class="calc-input" data-ans="512" placeholder="?" style="width:85px;">
+              <span>пикс</span>
+            </div>
+          `
+        },
+        {
+          statement: "Растровое изображение с палитрой из <strong>1256 цветов</strong> имеет ширину <strong>1024 пикселя</strong> и занимает <strong>660 Кбайт</strong> памяти. Определите высоту изображения в <strong>пикселях</strong>.",
+          allLetters: ["N", "X", "I", "Y", "i", "t"],
+          correctDano: ["N", "X", "I"],
+          correctFind: ["Y"],
+          maxDanoCount: 3,
+          maxFindCount: 1,
+          values: [
+            { letter: "N", text: "1256 цветов" },
+            { letter: "X", text: "1024 пикселя" },
+            { letter: "I", text: "660 Кбайт" },
+            { letter: "Y", text: "высота (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Из <strong>N ≤ 2<sup>i</sup></strong> находим глубину цвета:  i = </span>
+              <input type="text" class="calc-input" data-ans="11" placeholder="?" style="width:75px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="5406720" placeholder="?" style="width:115px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Из формулы <strong>I = X · Y · i</strong> выражаем высоту:  Y = </span>
+              <input type="text" class="calc-input" data-ans="480" placeholder="?" style="width:85px;">
+              <span>пикс</span>
+            </div>
+          `
+        },
+        {
+          statement: "Растровое изображение с палитрой из <strong>200 цветов</strong> имеет ширину <strong>640 пикселей</strong> и занимает <strong>250 Кбайт</strong> памяти. Определите высоту изображения в <strong>пикселях</strong>.",
+          allLetters: ["N", "X", "I", "Y", "i", "t"],
+          correctDano: ["N", "X", "I"],
+          correctFind: ["Y"],
+          maxDanoCount: 3,
+          maxFindCount: 1,
+          values: [
+            { letter: "N", text: "200 цветов" },
+            { letter: "X", text: "640 пикселей" },
+            { letter: "I", text: "250 Кбайт" },
+            { letter: "Y", text: "высота (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Из <strong>N ≤ 2<sup>i</sup></strong> находим глубину цвета:  i = </span>
+              <input type="text" class="calc-input" data-ans="8" placeholder="?" style="width:75px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="2048000" placeholder="?" style="width:115px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>3) Из формулы <strong>I = X · Y · i</strong> выражаем высоту:  Y = </span>
+              <input type="text" class="calc-input" data-ans="400" placeholder="?" style="width:85px;">
+              <span>пикс</span>
+            </div>
+          `
+        }
+      ],
+      6: [
+        {
+          statement: "Файл размером <strong>24 Кбайт</strong> передаётся через некоторое соединение со скоростью <strong>32 768 бит/с</strong>. Сколько <strong>секунд</strong> займёт передача файла?",
+          allLetters: ["I", "s", "t", "K", "N", "i"],
+          correctDano: ["I", "s"],
+          correctFind: ["t"],
+          maxDanoCount: 2,
+          maxFindCount: 1,
+          values: [
+            { letter: "I", text: "24 Кбайт" },
+            { letter: "s", text: "32 768 бит/с" },
+            { letter: "t", text: "время передачи (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="196608" placeholder="?" style="width:110px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Из формулы <strong>I = s · t</strong> выражаем время:  t = </span>
+              <input type="text" class="calc-input" data-ans="6" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+          `
+        },
+        {
+          statement: "Файл размером <strong>30 Кбайт</strong> передаётся через некоторое соединение со скоростью <strong>12 288 бит/с</strong>. Сколько <strong>секунд</strong> займёт передача файла?",
+          allLetters: ["I", "s", "t", "K", "N", "i"],
+          correctDano: ["I", "s"],
+          correctFind: ["t"],
+          maxDanoCount: 2,
+          maxFindCount: 1,
+          values: [
+            { letter: "I", text: "30 Кбайт" },
+            { letter: "s", text: "12 288 бит/с" },
+            { letter: "t", text: "время передачи (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="245760" placeholder="?" style="width:110px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Из формулы <strong>I = s · t</strong> выражаем время:  t = </span>
+              <input type="text" class="calc-input" data-ans="20" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+          `
+        },
+        {
+          statement: "Файл размером <strong>32 Кбайт</strong> передаётся через некоторое соединение со скоростью <strong>16 384 бит/с</strong>. Сколько <strong>секунд</strong> займёт передача файла?",
+          allLetters: ["I", "s", "t", "K", "N", "i"],
+          correctDano: ["I", "s"],
+          correctFind: ["t"],
+          maxDanoCount: 2,
+          maxFindCount: 1,
+          values: [
+            { letter: "I", text: "32 Кбайт" },
+            { letter: "s", text: "16 384 бит/с" },
+            { letter: "t", text: "время передачи (?)" }
+          ],
+          needConvert: ["I"],
+          stepsHtml: `
+            <div class="calc-row">
+              <span>1) Перевод объёма в биты:  I = </span>
+              <input type="text" class="calc-input" data-ans="262144" placeholder="?" style="width:110px;">
+              <span>бит</span>
+            </div>
+            <div class="calc-row">
+              <span>2) Из формулы <strong>I = s · t</strong> выражаем время:  t = </span>
+              <input type="text" class="calc-input" data-ans="16" placeholder="?" style="width:80px;">
+              <span>с</span>
+            </div>
+          `
+        }
+      ]
+    };
+
+    let boardConfigs = {};
+    let boardStates = {};
+
+    function buildBoardPages() {
+      const container = document.getElementById('board-tasks-container');
+      let html = '';
+
+      [4, 5, 6].forEach(taskNum => {
+        const chosenCfg = pickRandom(boardVariantPools[taskNum]);
+        boardConfigs[taskNum] = {
+          ...chosenCfg,
+          allLetters: shuffleArray(chosenCfg.allLetters),
+          values: shuffleArray(chosenCfg.values)
+        };
+        boardStates[taskNum] = {
+          stage: 1,
+          danoLetters: [],
+          findLetters: [],
+          assignedVals: {},
+          selectedForConvert: [],
+          selected: null,
+          initialized: false
+        };
+
+        const pageIdx = taskNum - 1;
+        const cfg = boardConfigs[taskNum];
+
+        html += `
+          <div class="page-view" id="page-${pageIdx}">
+            <div class="task-statement">
+              <strong>Задание №${taskNum}:</strong> ${cfg.statement}
+            </div>
+
+            <div class="action-instruction-card" id="inst-card-${taskNum}">
+              <div class="action-header-line">
+                <span class="action-step-tag" id="tag-step-${taskNum}">ШАГ 1 ИЗ 4</span>
+                <span class="action-title-text" id="title-action-${taskNum}">Распределите буквы задачи:</span>
+              </div>
+              <div class="action-sub-text" id="desc-action-${taskNum}">
+                Перетащите нужные буквы в колонки «Дано» и «Найти». Лишние буквы оставьте на панели сверху.
+              </div>
+            </div>
+
+            <div class="chips-container" id="chips-pool-${taskNum}"></div>
+
+            <div class="board-container">
+              <div class="board-left">
+                <div class="board-header">Дано:</div>
+                <div class="dano-rows" id="dano-slots-${taskNum}"></div>
+                <div class="dano-divider"></div>
+                <div class="board-header" style="margin-top: 4px;">Найти:</div>
+                <div class="find-rows" id="find-slots-${taskNum}"></div>
+              </div>
+
+              <div class="board-right">
+                <div class="board-header">Решение:</div>
+                <div id="solution-placeholder-${taskNum}" style="color:#94a3b8; font-size:14px; padding:12px 0;">
+                  Заполните «Дано», «Найти» и отметьте величины для перевода — после этого откроется поле решения.
+                </div>
+                <div class="solution-section" id="calc-section-${taskNum}" style="display: none;">
+                  <div class="section-title">Вычисления и перевод величин:</div>
+                  ${cfg.stepsHtml}
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+              <button class="btn-nav btn-forward" id="btn-check-${taskNum}" onclick="checkBoardStep(${taskNum})" style="background:#2563eb; color:#ffffff;">Проверить буквы</button>
+            </div>
+            <div class="feedback-note" id="fb-board-${taskNum}"></div>
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function initBoardTask(taskNum) {
+      if (boardStates[taskNum].initialized) return;
+      boardStates[taskNum].initialized = true;
+      renderBoardStage1(taskNum);
+      setupInputListeners(taskNum);
+    }
+
+    function triggerCardPulse(cardEl) {
+      if (!cardEl) return;
+      cardEl.classList.remove('card-step-pulse');
+      void cardEl.offsetWidth;
+      cardEl.classList.add('card-step-pulse');
+    }
+
+    function updateInstructionCard(taskNum, stageNum) {
+      const cardEl = document.getElementById(`inst-card-${taskNum}`);
+      const tagEl = document.getElementById(`tag-step-${taskNum}`);
+      const titleEl = document.getElementById(`title-action-${taskNum}`);
+      const descEl = document.getElementById(`desc-action-${taskNum}`);
+
+      if (stageNum === 1) {
+        tagEl.innerText = "ШАГ 1 ИЗ 4";
+        titleEl.innerText = "Распределите буквы задачи:";
+        descEl.innerText = "Перетащите нужные буквы в колонки «Дано» и «Найти». Лишние буквы оставьте на панели сверху.";
+      } else if (stageNum === 2) {
+        tagEl.innerText = "ШАГ 2 ИЗ 4";
+        titleEl.innerText = "Прикрепите значения из условия к буквам:";
+        descEl.innerText = "Перетащите числовые данные и вопрос задачи из верхней панели к соответствующим буквам слева.";
+        triggerCardPulse(cardEl);
+      } else if (stageNum === 3) {
+        tagEl.innerText = "ШАГ 3 ИЗ 4";
+        titleEl.innerText = "Отметьте величины, которые нужно перевести:";
+        descEl.innerText = "В блоке «Дано» поставьте галочку «Перевести» рядом с величинами, которые нужно перевести перед подстановкой в формулу.";
+        triggerCardPulse(cardEl);
+      } else if (stageNum === 4) {
+        tagEl.innerText = "ШАГ 4 ИЗ 4";
+        titleEl.innerText = "Выполните перевод и заполните решение:";
+        descEl.innerText = "Подставьте значения в формулы и впишите результаты в поля справа.";
+        triggerCardPulse(cardEl);
+      }
+    }
+
+    function checkBoardReadiness(taskNum) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      let ready = false;
+
+      if (st.stage === 1) {
+        ready = (st.danoLetters.length === cfg.maxDanoCount && st.findLetters.length === cfg.maxFindCount);
+      } else if (st.stage === 2) {
+        const totalBoardLetters = st.danoLetters.length + st.findLetters.length;
+        ready = (Object.keys(st.assignedVals).length === totalBoardLetters);
+      } else if (st.stage === 3) {
+        ready = st.selectedForConvert.length > 0;
+      } else if (st.stage === 4) {
+        const inputs = document.querySelectorAll(`#calc-section-${taskNum} input`);
+        ready = Array.from(inputs).every(inp => inp.value.trim() !== '');
+      }
+
+      if (ready && !taskStates[taskNum].completed) {
+        btn.classList.add('btn-pulse');
+      } else {
+        btn.classList.remove('btn-pulse');
+      }
+    }
+
+    function setupInputListeners(taskNum) {
+      const container = document.getElementById(`calc-section-${taskNum}`);
+      if (!container) return;
+      container.querySelectorAll('input').forEach(inp => {
+        inp.oninput = () => checkBoardReadiness(taskNum);
+      });
+    }
+
+    function createChip(taskNum, text, type) {
+      const st = boardStates[taskNum];
+      const el = document.createElement('div');
+      el.className = `data-chip ${st.selected === text ? 'selected' : ''}`;
+      el.innerText = text;
+      el.draggable = false;
+      el.ondragstart = (e) => e.preventDefault();
+
+      el.onmousedown = (e) => {
+        if (e.button !== 0 || taskStates[taskNum].completed) return;
+        const startX = e.clientX;
+        const startY = e.clientY;
+        let moved = false;
+        const floatEl = document.getElementById('floating-drag-chip');
+
+        const onMouseMove = (moveEv) => {
+          const dx = moveEv.clientX - startX;
+          const dy = moveEv.clientY - startY;
+          if (!moved && Math.hypot(dx, dy) > 5) {
+            moved = true;
+            floatEl.innerText = text;
+            floatEl.style.display = 'block';
+            floatEl.style.left = moveEv.clientX + 'px';
+            floatEl.style.top = moveEv.clientY + 'px';
+            document.body.style.userSelect = 'none';
+          }
+          if (moved) {
+            floatEl.style.left = moveEv.clientX + 'px';
+            floatEl.style.top = moveEv.clientY + 'px';
+            document.querySelectorAll('.board-slot.drag-hover').forEach(s => s.classList.remove('drag-hover'));
+            const under = document.elementFromPoint(moveEv.clientX, moveEv.clientY);
+            const slotEl = under ? under.closest('.board-slot') : null;
+            if (slotEl && slotEl.dataset.task === String(taskNum)) {
+              slotEl.classList.add('drag-hover');
+            }
+          }
+        };
+
+        const onMouseUp = (upEv) => {
+          document.removeEventListener('mousemove', onMouseMove);
+          document.removeEventListener('mouseup', onMouseUp);
+          document.body.style.userSelect = '';
+          floatEl.style.display = 'none';
+          document.querySelectorAll('.board-slot.drag-hover').forEach(s => s.classList.remove('drag-hover'));
+
+          if (moved) {
+            const under = document.elementFromPoint(upEv.clientX, upEv.clientY);
+            const slotEl = under ? under.closest('.board-slot') : null;
+            if (slotEl && slotEl.dataset.task === String(taskNum)) {
+              if (type === 'letter' && slotEl.dataset.area) {
+                handleDropLetter(taskNum, text, slotEl.dataset.area);
+              } else if (type === 'value' && slotEl.dataset.letter) {
+                assignValueToLetter(taskNum, slotEl.dataset.letter, text);
+              }
+            }
+            el.dataset.justDragged = '1';
+            setTimeout(() => { delete el.dataset.justDragged; }, 50);
+          }
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+      };
+
+      el.onclick = () => {
+        if (el.dataset.justDragged) return;
+        st.selected = (st.selected === text) ? null : text;
+        if (st.stage === 1) renderBoardStage1(taskNum);
+        else if (st.stage === 2) renderBoardStage2(taskNum);
+      };
+
+      return el;
+    }
+
+    function assignValueToLetter(taskNum, letter, valText) {
+      const st = boardStates[taskNum];
+      for (const key in st.assignedVals) {
+        if (st.assignedVals[key] === valText) delete st.assignedVals[key];
+      }
+      st.assignedVals[letter] = valText;
+      renderBoardStage2(taskNum);
+    }
+
+    function renderBoardStage1(taskNum) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const pool = document.getElementById(`chips-pool-${taskNum}`);
+      const dBox = document.getElementById(`dano-slots-${taskNum}`);
+      const fBox = document.getElementById(`find-slots-${taskNum}`);
+
+      pool.innerHTML = '';
+      dBox.innerHTML = '';
+      fBox.innerHTML = '';
+
+      const usedLetters = [...st.danoLetters, ...st.findLetters];
+
+      cfg.allLetters.forEach(letter => {
+        if (!usedLetters.includes(letter)) {
+          pool.appendChild(createChip(taskNum, letter, 'letter'));
+        }
+      });
+
+      st.danoLetters.forEach(letter => {
+        dBox.appendChild(createBoardSlotStage1(taskNum, letter, 'dano'));
+      });
+      if (st.danoLetters.length < cfg.maxDanoCount) {
+        dBox.appendChild(createEmptyReceiverSlot(taskNum, 'dano'));
+      }
+
+      st.findLetters.forEach(letter => {
+        fBox.appendChild(createBoardSlotStage1(taskNum, letter, 'find'));
+      });
+      if (st.findLetters.length < cfg.maxFindCount) {
+        fBox.appendChild(createEmptyReceiverSlot(taskNum, 'find'));
+      }
+
+      checkBoardReadiness(taskNum);
+    }
+
+    function createEmptyReceiverSlot(taskNum, targetArea) {
+      const st = boardStates[taskNum];
+      const el = document.createElement('div');
+      el.className = 'board-slot';
+      el.dataset.task = String(taskNum);
+      el.dataset.area = targetArea;
+      el.innerHTML = `<span style="color:#94a3b8; font-size:13px;">+ перетащите или выберите букву</span>`;
+
+      el.onclick = () => {
+        if (st.selected && boardConfigs[taskNum].allLetters.includes(st.selected)) {
+          handleDropLetter(taskNum, st.selected, targetArea);
+          st.selected = null;
+        }
+      };
+      return el;
+    }
+
+    function createBoardSlotStage1(taskNum, letter, area) {
+      const st = boardStates[taskNum];
+      const el = document.createElement('div');
+      el.className = 'board-slot filled';
+      el.id = `slot-${taskNum}-${letter}`;
+
+      el.innerHTML = `
+        <div class="badge-letter">${letter}</div>
+        <div class="slot-val-text"><span style="color:#94a3b8; font-weight:normal;">буква выбрана</span></div>
+        <div class="btn-remove-slot" title="Убрать букву">×</div>
+      `;
+
+      el.querySelector('.btn-remove-slot').onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (area === 'dano') st.danoLetters = st.danoLetters.filter(l => l !== letter);
+        else st.findLetters = st.findLetters.filter(l => l !== letter);
+        renderBoardStage1(taskNum);
+      };
+
+      return el;
+    }
+
+    function handleDropLetter(taskNum, letter, targetArea) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+
+      if (targetArea === 'dano' && st.danoLetters.length >= cfg.maxDanoCount) return;
+      if (targetArea === 'find' && st.findLetters.length >= cfg.maxFindCount) return;
+
+      st.danoLetters = st.danoLetters.filter(l => l !== letter);
+      st.findLetters = st.findLetters.filter(l => l !== letter);
+
+      if (targetArea === 'dano') st.danoLetters.push(letter);
+      else st.findLetters.push(letter);
+
+      renderBoardStage1(taskNum);
+    }
+
+    function renderBoardStage2(taskNum) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const pool = document.getElementById(`chips-pool-${taskNum}`);
+      const dBox = document.getElementById(`dano-slots-${taskNum}`);
+      const fBox = document.getElementById(`find-slots-${taskNum}`);
+
+      pool.innerHTML = '';
+      dBox.innerHTML = '';
+      fBox.innerHTML = '';
+
+      cfg.values.forEach(val => {
+        if (!Object.values(st.assignedVals).includes(val.text)) {
+          pool.appendChild(createChip(taskNum, val.text, 'value'));
+        }
+      });
+
+      st.danoLetters.forEach(letter => {
+        dBox.appendChild(createBoardSlotStage2(taskNum, letter));
+      });
+      st.findLetters.forEach(letter => {
+        fBox.appendChild(createBoardSlotStage2(taskNum, letter));
+      });
+
+      checkBoardReadiness(taskNum);
+    }
+
+    function createBoardSlotStage2(taskNum, letter) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const assignedVal = st.assignedVals[letter];
+
+      const el = document.createElement('div');
+      el.className = 'board-slot filled';
+      el.id = `slot-${taskNum}-${letter}`;
+      el.dataset.task = String(taskNum);
+      el.dataset.letter = letter;
+
+      el.innerHTML = `
+        <div class="badge-letter">${letter}</div>
+        <div class="slot-val-text">${assignedVal ? `= ${assignedVal}` : '<span style="color:#94a3b8; font-weight:normal;">прикрепите значение</span>'}</div>
+        ${assignedVal ? '<div class="btn-remove-slot" title="Убрать">×</div>' : ''}
+      `;
+
+      el.onclick = () => {
+        if (st.selected && !cfg.allLetters.includes(st.selected)) {
+          assignValueToLetter(taskNum, letter, st.selected);
+          st.selected = null;
+        }
+      };
+
+      if (assignedVal) {
+        el.querySelector('.btn-remove-slot').onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          delete st.assignedVals[letter];
+          renderBoardStage2(taskNum);
+        };
+      }
+
+      return el;
+    }
+
+    function renderBoardStage3Convert(taskNum) {
+      const st = boardStates[taskNum];
+      const pool = document.getElementById(`chips-pool-${taskNum}`);
+      const dBox = document.getElementById(`dano-slots-${taskNum}`);
+      const fBox = document.getElementById(`find-slots-${taskNum}`);
+
+      pool.innerHTML = '<div style="font-size:13.5px; color:#1e3a8a; font-weight:600;">Отметьте галочками в колонке «Дано» величины, которые нужно перевести перед подстановкой в формулу:</div>';
+      dBox.innerHTML = '';
+      fBox.innerHTML = '';
+
+      st.danoLetters.forEach(letter => {
+        const isChecked = st.selectedForConvert.includes(letter);
+        const el = document.createElement('div');
+        el.className = 'board-slot filled';
+        el.id = `slot-conv-${taskNum}-${letter}`;
+        el.innerHTML = `
+          <div class="badge-letter">${letter}</div>
+          <div class="slot-val-text">= ${st.assignedVals[letter]}</div>
+          <label class="convert-check-label">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleConvertLetter(${taskNum}, '${letter}', this.checked)">
+            <span>Перевести</span>
+          </label>
+        `;
+        dBox.appendChild(el);
+      });
+
+      st.findLetters.forEach(letter => {
+        const el = document.createElement('div');
+        el.className = 'board-slot filled';
+        el.innerHTML = `
+          <div class="badge-letter">${letter}</div>
+          <div class="slot-val-text">= ${st.assignedVals[letter]}</div>
+        `;
+        fBox.appendChild(el);
+      });
+
+      checkBoardReadiness(taskNum);
+    }
+
+    function toggleConvertLetter(taskNum, letter, checked) {
+      const st = boardStates[taskNum];
+      if (checked) {
+        if (!st.selectedForConvert.includes(letter)) st.selectedForConvert.push(letter);
+      } else {
+        st.selectedForConvert = st.selectedForConvert.filter(l => l !== letter);
+      }
+      checkBoardReadiness(taskNum);
+    }
+
+    function renderLockedBoardStage4(taskNum) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const dBox = document.getElementById(`dano-slots-${taskNum}`);
+      const fBox = document.getElementById(`find-slots-${taskNum}`);
+
+      dBox.innerHTML = '';
+      fBox.innerHTML = '';
+
+      st.danoLetters.forEach(letter => {
+        const needsConv = cfg.needConvert.includes(letter);
+        const el = document.createElement('div');
+        el.className = 'board-slot filled';
+        el.innerHTML = `
+          <div class="badge-letter">${letter}</div>
+          <div class="slot-val-text">= ${st.assignedVals[letter]}</div>
+          ${needsConv ? '<span class="convert-badge-done">переводим</span>' : ''}
+        `;
+        dBox.appendChild(el);
+      });
+
+      st.findLetters.forEach(letter => {
+        const el = document.createElement('div');
+        el.className = 'board-slot filled';
+        el.innerHTML = `
+          <div class="badge-letter">${letter}</div>
+          <div class="slot-val-text">= ${st.assignedVals[letter]}</div>
+        `;
+        fBox.appendChild(el);
+      });
+    }
+
+    function checkBoardStep(taskNum) {
+      const cfg = boardConfigs[taskNum];
+      const st = boardStates[taskNum];
+      const fb = document.getElementById(`fb-board-${taskNum}`);
+      const btn = document.getElementById(`btn-check-${taskNum}`);
+      fb.style.display = 'block';
+
+      btn.classList.remove('btn-pulse');
+      taskStates[taskNum].attempts++;
+
+      document.querySelectorAll(`#dano-slots-${taskNum} .board-slot, #find-slots-${taskNum} .board-slot`).forEach(el => {
+        el.classList.remove('error-border', 'success-border');
+      });
+
+      // ЭТАП 1
+      if (st.stage === 1) {
+        const danoOk = cfg.correctDano.length === st.danoLetters.length && cfg.correctDano.every(l => st.danoLetters.includes(l));
+        const findOk = cfg.correctFind.length === st.findLetters.length && cfg.correctFind.every(l => st.findLetters.includes(l));
+
+        if (danoOk && findOk) {
+          st.stage = 2;
+          taskStates[taskNum].correctStages++;
+          fb.className = 'feedback-note correct';
+          fb.innerHTML = `<strong>Буквы распределены верно!</strong> Прикрепите к каждой букве её значение из условия.`;
+
+          updateInstructionCard(taskNum, 2);
+          btn.innerText = "Проверить значения";
+          renderBoardStage2(taskNum);
+        } else {
+          taskStates[taskNum].errors++;
+          fb.className = 'feedback-note wrong';
+          fb.innerHTML = `<strong>Некоторые буквы выбраны неверно.</strong> Удалите лишние буквы по крестику × и перетащите нужные.`;
+        }
+      }
+      // ЭТАП 2
+      else if (st.stage === 2) {
+        const allBoardLetters = [...st.danoLetters, ...st.findLetters];
+        let allFilled = true;
+        let hasError = false;
+
+        allBoardLetters.forEach(l => {
+          if (!st.assignedVals[l]) {
+            allFilled = false;
+            const slotEl = document.getElementById(`slot-${taskNum}-${l}`);
+            if (slotEl) slotEl.classList.add('error-border');
+          }
+        });
+
+        if (!allFilled) {
+          taskStates[taskNum].errors++;
+          fb.className = 'feedback-note wrong';
+          fb.innerHTML = `<strong>Заполните все строки!</strong> Перетащите значения ко всем буквам слева.`;
+          return;
+        }
+
+        cfg.values.forEach(v => {
+          if (st.assignedVals[v.letter] !== v.text) {
+            hasError = true;
+            const slotEl = document.getElementById(`slot-${taskNum}-${v.letter}`);
+            if (slotEl) slotEl.classList.add('error-border');
+          }
+        });
+
+        if (!hasError) {
+          st.stage = 3;
+          taskStates[taskNum].correctStages++;
+          fb.className = 'feedback-note correct';
+          fb.innerHTML = `<strong>Отлично!</strong> Отметьте галочками величины в «Дано», которые нужно перевести перед подстановкой в формулу.`;
+
+          updateInstructionCard(taskNum, 3);
+          btn.innerText = "Проверить перевод величин";
+          renderBoardStage3Convert(taskNum);
+        } else {
+          taskStates[taskNum].errors++;
+          fb.className = 'feedback-note wrong';
+          fb.innerHTML = `<strong>Есть ошибки в сопоставлении значений.</strong> Проверьте красные строки.`;
+        }
+      }
+      // ЭТАП 3
+      else if (st.stage === 3) {
+        let allCorrect = true;
+
+        st.danoLetters.forEach(letter => {
+          const shouldConvert = cfg.needConvert.includes(letter);
+          const userChecked = st.selectedForConvert.includes(letter);
+          const slotEl = document.getElementById(`slot-conv-${taskNum}-${letter}`);
+
+          if (shouldConvert === userChecked) {
+            if (slotEl) slotEl.classList.add('success-border');
+          } else {
+            allCorrect = false;
+            if (slotEl) slotEl.classList.add('error-border');
+          }
+        });
+
+        if (allCorrect) {
+          st.stage = 4;
+          taskStates[taskNum].correctStages++;
+          fb.className = 'feedback-note correct';
+          fb.innerHTML = `<strong>Верно!</strong> Переведите отмеченные величины самостоятельно и заполните решение справа.`;
+
+          updateInstructionCard(taskNum, 4);
+          btn.innerText = "Проверить решение";
+          document.getElementById(`chips-pool-${taskNum}`).innerHTML = '<div style="font-size:13.5px; color:#166534; font-weight:600;">Дано подготовлено — выполните расчёт в блоке «Решение»</div>';
+          renderLockedBoardStage4(taskNum);
+
+          document.getElementById(`solution-placeholder-${taskNum}`).style.display = 'none';
+          document.getElementById(`calc-section-${taskNum}`).style.display = 'block';
+          checkBoardReadiness(taskNum);
+        } else {
+          taskStates[taskNum].errors++;
+          fb.className = 'feedback-note wrong';
+          fb.innerHTML = `<strong>Не совсем так.</strong> Переводим только кГц (в Гц), минуты (в секунды) и Кбайты (в биты). Скорость в бит/с, пиксели, цвета, каналы, секунды и биты переводить не нужно.`;
+        }
+      }
+      // ЭТАП 4
+      else if (st.stage === 4) {
+        const inputs = document.querySelectorAll(`#calc-section-${taskNum} input`);
+        let allOk = true;
+
+        inputs.forEach(inp => {
+          inp.classList.remove('ok-inp', 'err-inp');
+          const rawVal = inp.value.trim().replace(/\s+/g, '').replace(',', '.');
+          const expected = inp.dataset.ans;
+
+          if (rawVal !== '' && rawVal === expected) {
+            inp.classList.add('ok-inp');
+          } else {
+            allOk = false;
+            inp.classList.add('err-inp');
+          }
+        });
+
+        if (allOk) {
+          inputs.forEach(inp => inp.disabled = true);
+          btn.disabled = true;
+          taskStates[taskNum].completed = true;
+          taskStates[taskNum].correctStages++;
+          fb.className = 'feedback-note correct';
+          fb.innerHTML = `<strong>Задача решена полностью верно!</strong>`;
+        } else {
+          taskStates[taskNum].errors++;
+          fb.className = 'feedback-note wrong';
+          fb.innerHTML = `<strong>В вычислениях есть ошибка.</strong> Проверьте красные поля.`;
+        }
+      }
+
+      updateScoreCounter();
+      updateNextButtonState();
+    }
+
+    function calculateScores() {
+      let fullScore = 0;
+      let partialCount = 0;
+
+      for (let i = 1; i <= totalTasks; i++) {
+        const st = taskStates[i];
+        if (st.completed && st.errors === 0) {
+          fullScore++;
+        } else if (st.completed && st.errors > 0) {
+          partialCount++;
+        }
+      }
+
+      const totalScore = fullScore + partialCount * 0.5;
+      return { fullScore, partialCount, totalScore };
+    }
+
+    function updateScoreCounter() {
+      const { totalScore } = calculateScores();
+      const displayScore = Number.isInteger(totalScore) ? totalScore : totalScore.toFixed(1);
+      document.getElementById('score-badge-text').innerText = `Баллы: ${displayScore} / ${totalTasks}`;
+    }
+
+    function updateNextButtonState() {
+      const nextBtn = document.getElementById('global-next');
+      if (currentStep === totalSteps - 1) {
+        nextBtn.style.display = 'none';
+        return;
+      }
+      nextBtn.style.display = 'block';
+
+      const currentTaskId = currentStep + 1;
+      const isTaskCompleted = taskStates[currentTaskId] && taskStates[currentTaskId].completed;
+
+      if (isTaskCompleted) {
+        nextBtn.className = 'btn-nav btn-next-action btn-forward';
+        nextBtn.innerHTML = (currentStep === totalSteps - 2) ? 'Завершить' : 'Вперёд →';
+      } else {
+        nextBtn.className = 'btn-nav btn-next-action btn-skip';
+        nextBtn.innerHTML = 'Пропустить →';
+      }
+    }
+
+    function handleNextOrSkip() {
+      const currentTaskId = currentStep + 1;
+      if (taskStates[currentTaskId] && !taskStates[currentTaskId].completed) {
+        taskStates[currentTaskId].skipped = true;
+      }
+      changeStep(1);
+    }
+
+    function showIntroScreen() {
+      currentStep = -1;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      document.getElementById('page-intro').classList.add('active');
+      document.getElementById('header-status').style.display = 'none';
+      document.getElementById('nav-footer').style.display = 'none';
+    }
+
+    function startTest() {
+      document.getElementById('header-status').style.display = 'flex';
+      document.getElementById('nav-footer').style.display = 'flex';
+      goToStep(0);
+    }
+
+    function goToStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.page-view').forEach(p => p.classList.remove('active'));
+      const targetPage = document.getElementById(`page-${step}`);
+      if (targetPage) targetPage.classList.add('active');
+
+      document.getElementById('step-badge-text').innerText = (step === totalSteps - 1) ? 'Итоги' : `№${step + 1}`;
+      document.getElementById('global-prev').disabled = (step === 0);
+
+      updateNextButtonState();
+
+      if (step >= 3 && step <= 5) {
+        initBoardTask(step + 1);
+      }
+
+      if (step === totalSteps - 1) {
+        showResults();
+      }
+    }
+
+    function changeStep(delta) {
+      const next = currentStep + delta;
+      if (next >= 0 && next < totalSteps) {
+        goToStep(next);
+      }
+    }
+
+    function showResults() {
+      const { fullScore, partialCount, totalScore } = calculateScores();
+      const displayTotal = Number.isInteger(totalScore) ? totalScore : totalScore.toFixed(1);
+      document.getElementById('final-score').innerText = `${displayTotal} / ${totalTasks}`;
+
+      const msg = document.getElementById('final-message');
+      if (fullScore === totalTasks) {
+        msg.innerText = `Идеально! Все ${totalTasks} заданий выполнены без единой ошибки!`;
+      } else {
+        msg.innerHTML = `Выполнено без ошибок: <strong>${fullScore}</strong>, завершено с исправлениями: <strong>${partialCount}</strong>.`;
+      }
+
+      const badgesContainer = document.getElementById('results-badges');
+      badgesContainer.innerHTML = '';
+
+      for (let i = 1; i <= totalTasks; i++) {
+        const st = taskStates[i];
+        const badge = document.createElement('div');
+        let statusClass = 'unanswered';
+        let statusTitle = 'Не выполнено';
+
+        if (st.completed && st.errors === 0) {
+          statusClass = 'correct';
+          statusTitle = 'Верно без ошибок';
+        } else if (st.completed && st.errors > 0) {
+          statusClass = 'partial';
+          statusTitle = 'Завершено с исправлением ошибок';
+        } else if (st.attempts > 0 || st.errors > 0) {
+          statusClass = 'wrong';
+          statusTitle = 'Не завершено / есть ошибки';
+        } else if (st.skipped) {
+          statusClass = 'unanswered';
+          statusTitle = 'Пропущено';
+        }
+
+        badge.className = 'badge-item ' + statusClass;
+        badge.innerText = '№' + i;
+        badge.title = `Задание №${i}: ${statusTitle}`;
+        badge.onclick = () => goToStep(i - 1);
+        badgesContainer.appendChild(badge);
+      }
+    }
+
+    function initAll() {
+      resetTaskStates();
+      selectDemo(1256, 10, 1024, 11, 2048, null);
+      buildMiniTask1();
+      buildFindIGroups();
+      buildBoardPages();
+      updateScoreCounter();
+      showIntroScreen();
+    }
+
+    function restartQuiz() {
+      initAll();
+    }
+
+    initAll();
+  </script>
+</body>
+</html>
